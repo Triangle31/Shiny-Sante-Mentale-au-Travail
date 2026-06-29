@@ -1,0 +1,266 @@
+---
+title: "Santé mentale au travail"
+subtitle: "Projet Shiny"
+author: "Samuel Forcier -
+         Samira Amani -
+         Taous Sifouane -
+         Amaury Guérif"
+institute: "Université Laval"
+date: "`r Sys.Date()`"
+output:
+  xaringan::moon_reader:
+    css: xaringan-themer.css
+    lib_dir: libs
+    nature:
+      ratio: "16:9"
+      highlightStyle: github
+      highlightLines: true
+      countIncrementalSlides: false
+---
+
+
+```{r background, include=FALSE}
+if (!requireNamespace("xaringanthemer", quietly = TRUE)) install.packages("xaringanthemer")
+library(xaringanthemer)
+style_xaringan(
+background_color         = "#f7f7f7",
+text_color               = "#1f2937",
+header_color             = "#111827",
+link_color               = "#2563eb",
+inverse_background_color = "#ffffff",
+inverse_text_color       = "#1f2937",
+text_font_google   = google_font("Inter"),
+header_font_google = google_font("Poppins"),
+code_font_google   = google_font("Fira Mono"),
+title_slide_background_image = "img/1.Canva_front_page.jpg"
+)
+
+```
+
+```{css, echo=FALSE}
+h1 { font-size: 1.9em !important; }
+h2 { font-size: 1.6em !important; }
+h3 { font-size: 1.3em !important; }
+
+.remark-slide-content {
+  font-size: 0.9em !important;  
+  line-height: 1.3;             
+}
+/*Pour aligner le texte en haut*/
+.remark-slide-content.title-slide {
+text-align: center;
+vertical-align: top !important;
+padding-top: 1em;
+}
+
+/* Fond d'image pour les diapositives */
+.fond000 {
+  background-image: url("img/Donnees.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond00 {
+  background-image: url("img/Objectifs.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond0 {
+  background-image: url("img/Description_repondants.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond1 {
+  background-image: url("img/Repondants.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond2 {
+  background-image: url("img/Sante_monde_usa.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond4 {
+  background-image: url("img/Canva_sante.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond5 {
+  background-image: url("img/Commentaires.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.fond6 {
+  background-image: url("img/References.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+```
+---
+```{r load-packages, include = FALSE}
+# Ajoutez tous les packages supplémentaires dont vous avez besoin à ce chunk
+library(palmerpenguins)
+library(knitr)
+library(xaringanthemer)
+library(dplyr)
+library(stringr)
+library(tidytext)
+library(wordcloud)
+library(RColorBrewer)
+library(readr)
+library(stringr)
+library(plotly)
+library(tidytext)
+library(stopwords)       
+library(wordcloud)
+library(RColorBrewer)
+library(tidyr)
+library(shinydashboard)
+library(leaflet)
+library(DT)
+library(bslib)
+library(shiny)
+library(countrycode)
+
+```
+
+
+class: fond000
+#Données utilisées
+
+##Description des données
+Sondage international sur la santé mentale au travail au près de 1251 personnes, contenant des informations sur :
+
+  - les caractéristiques **personnelles** des répondants (âge, genre, pays, état, antécédents familiaux, etc.)
+
+  - la **situation professionnelle**  des répondants (emploi dans la technologie, travail à distance, taille de l’entreprise, etc.)
+
+  - les **ressources** offertes par **l’employeur** (Présence de : programmes, soins, avantages, congés, anonymat, etc.)
+
+  - les **perceptions et comportements** face à la santé mentale (interférence avec le travail, conséquences de discussion avec l'employeur, observation de conséquences pour ses collègues ,etc.)
+
+##Provenance des données
+Les données proviennent de **Kaggle**, via le jeu de données :
+  - (https://www.kaggle.com/datasets/osmi/mental-health-in-tech-survey)
+
+---
+class: fond000
+
+#Utilisateurs ciblés
+Les **étudiants** et les personnes à la recherche d’un emploi à long terme.  
+
+Cette application vise à les informer sur les réalités de la santé mentale au travail afin de mieux les guider dans leurs choix de carrière et leurs attentes envers leur futur environnement professionnel.
+
+
+---
+class: fond00
+# Objectif Général
+
+Concevoir une application **Shiny** permettant d’explorer un jeu de données en lien avec la santé mentale au travail.
+
+L’objectif est **d’éclairer les utilisateurs** sur les facteurs influençant le bien-être au travail.
+
+L'application a aussi a pour but d’être un outil de **sensibilisation** à la santé mentale au travail.
+
+Elle permettra d’identifier les **contextes professionnels** les plus **favorables** au maintien d’une bonne santé mentale et de repérer des écarts significatifs entre les pays ou entre différents types d’entreprises.
+
+## Objectifs spécifiques
+
+1. Décrire les répondants du sondage
+2. Analyser la santé au travail dans le monde   
+3. Analyser la santé au travail aux États-Unis
+4. Comparer la santé mentale et physique au travail
+
+---
+
+class: fond0
+# Objectif 1 : Description des répondants
+
+---
+.center[
+![](img/Hist_age.png)]
+
+---
+# Objectif 1 : Description des répondants
+
+.center[
+![](img/Carte_monde.png)]
+---
+
+class: fond2
+# Objectif 2 : Santé au travail dans le monde
+
+---
+
+.center[
+![](img/2.stats_santé-monde.png)]
+
+---
+# Objectif 2 : Santé au travail dans le monde
+.center[
+![](img/2.carte.png)]
+
+---
+# Objectif 3 : Santé au travail aux États-Unis
+.center[
+![](img/3.Carte USA.png)]
+---
+
+class: fond4
+# Objectif 4 : Santé mentale vs santé physique
+---
+.center[
+![](img/4.Comparaison Mental vs Physique.png)]
+---
+class: fond5
+#Commentaires des répondants
+Environ 160 commentaires recueillis.
+Ces commentaires un aperçu différent des résultats quantitatifs.  
+Ils permettent de comprendre **le ressenti réel des employés** face à la santé mentale au travail :  
+- ce qui les aide à aller mieux,  
+- ce qui freine la recherche de soutien,  
+- et les pistes concrètes d’amélioration proposées par les participants.
+ 
+ 
+---
+# Quiz 1
+Quel est l'objectif principal de cette application Shiny ?
+
+A. Créer des graphiques interactifs uniquement  
+B. Sensibiliser les utilisateurs et analyser les données de santé mentale au travail  
+C. Remplacer les ressources humaines dans les entreprises  
+D. Former les répondants à la santé mentale  
+
+---
+
+# Quiz 2
+Dans certaines entreprises on observe **à la fois** un taux élevé d'avantages/offres (programmes, soins, avantages) **et** un taux élevé de conséquences négatives déclarées.  
+Quelle interprétation est la plus raisonnable ?
+
+A. Les programmes offerts sont inefficaces et aggravent la situation  
+B. Les programmes existent mais sont peu accessibles, mal adaptés ou peu utilisés par les employés  
+C. Les répondants exagèrent systématiquement leurs difficultés  
+D. On peut conclure que l'offre d'avantages cause les conséquences négatives  
+
+---
+class: fond6
+# Références
+
+Le lien du jeu de données:
+  - (https://www.kaggle.com/datasets/osmi/mental-health-in-tech-survey)
+  
+Références géographiques:
+  - (https://www.kaggle.com/datasets/paultimothymooney/latitude-and-longitude-for-every-country-and-state)
+
+Le Shiny est inspiré de l'aide pour Shiny disponible sur Rstudio (https://rstudio.github.io/shinydashboard/structure.html) 
+
+L'application :
+
+   - https://3fslti-samira-amani.shinyapps.io/projet_1/
